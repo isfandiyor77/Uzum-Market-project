@@ -7,7 +7,10 @@ environment:
   sdk: ^3.13.1
 
 dependencies:
+  carousel_slider: ^5.1.2
+  cupertino_icons: ^2.0.0
   cupertino_ui: ^1.1.7
+  flip_card: ^0.7.0
   flutter:
     sdk: flutter
   flutter_svg: ^2.5.1

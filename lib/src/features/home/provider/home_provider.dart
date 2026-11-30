@@ -4,8 +4,7 @@ import 'package:uzum_market_project/src/features/home/repository/home_repository
 enum HomeStatus { loading, success, error }
 
 class HomeProvider extends ChangeNotifier {
-
-bool bosil = false;
+  bool bosil = false;
   Set<String> tanlanganlar = {};
 
   void fav(String id) {
@@ -17,7 +16,8 @@ bool bosil = false;
     bosil = tanlanganlar.contains(id);
     notifyListeners();
   }
-Future<void> deleteUzumMarket(String id) async {
+
+  Future<void> deleteUzumMarket(String id) async {
     String deletingID = id;
     isDelete.value = true;
     try {
@@ -34,12 +34,15 @@ Future<void> deleteUzumMarket(String id) async {
   HomeStatus status = HomeStatus.loading;
   List data = [];
   Future<void> getUzumMarketPr() async {
+    print('Uzum market get ishga tushdi');
     try {
       final result = await HomeRepository.getUzumMarketProjects();
       status = HomeStatus.success;
       data = result;
+      print('Ishladi ku jigar ');
       notifyListeners();
     } catch (e) {
+      print('DId not work $e');
       status = HomeStatus.error;
       notifyListeners();
     }

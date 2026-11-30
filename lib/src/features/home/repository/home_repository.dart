@@ -10,6 +10,10 @@ class HomeRepository {
       final response = await http.get(
         Uri.parse('https://6b0989b46a4ecd58b007886a.mockapi.io/UzumProjeckt'),
       );
+
+      print('Afitsant keldi ${response.statusCode}');
+
+
       if (response.statusCode >= 200 && response.statusCode < 300) {
         return json.decode(response.body);
       } else {
