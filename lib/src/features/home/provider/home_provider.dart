@@ -17,6 +17,8 @@ class HomeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  
+
   Future<void> deleteUzumMarket(String id) async {
     String deletingID = id;
     isDelete.value = true;
@@ -48,15 +50,23 @@ class HomeProvider extends ChangeNotifier {
     }
   }
 
-  final List categories = [
-    'Elektronika      '
-        'Maishiy texnika      '
-        'Kiyim      '
-        'Poyabzallar      '
-        'Aksessuarlar      '
-        'Go‘zallik va parvarish      '
+  List<String> categories = [
+    'Elektronika      ',
+        'Maishiy texnika      ',
+        'Kiyim      ',
+        'Poyabzallar      ',
+        'Aksessuarlar      ',
+        'Go‘zallik va parvarish      ',
         'Salomatlik',
   ];
+  int tallangan = 0;
+  bool bosildimi = false;
+
+  void tf(int index) {
+    tallangan = index;
+    bosildimi = true;
+    notifyListeners();
+  }
 }
 
 ValueNotifier<bool> isDelete = ValueNotifier(false);

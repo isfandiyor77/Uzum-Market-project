@@ -29,13 +29,22 @@ class _HomeScreenState extends State<HomeScreen> {
             body: SingleChildScrollView(
               child: SafeArea(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: checkDevice(MediaQuery.sizeOf(context).width) == DeviceType.desktop ? 130 : 20),
+                  padding: EdgeInsets.symmetric(
+                    horizontal:
+                        checkDevice(MediaQuery.sizeOf(context).width) ==
+                            DeviceType.desktop
+                        ? 130
+                        : 20,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       AppRow(),
                       SizedBox(height: 16),
-                      checkDevice(MediaQuery.sizeOf(context).width)  == DeviceType.desktop ? TopHeadWidget(homeProvider: hometWatchProvider) : SizedBox(),
+                      checkDevice(MediaQuery.sizeOf(context).width) ==
+                              DeviceType.desktop
+                          ? TopHeadWidget(homeProvider: hometWatchProvider)
+                          : SizedBox(),
                       SizedBox(height: 20),
                       AdWidget(),
                       SizedBox(height: 20),
@@ -52,7 +61,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 spacing: 15,
                                 children: List.generate(data.length, (index) {
                                   final item = data[index];
-                                  return ProductWidget(product: item, homeReadProvider: homeReadProvider);
+                                  return ProductWidget(
+                                    index: index,
+                                    product: item,
+                                    homeReadProvider: homeReadProvider,
+                                  );
                                 }),
                               );
                             } else {

@@ -6,10 +6,16 @@ import 'package:provider/provider.dart';
 import 'package:uzum_market_project/src/features/home/provider/home_provider.dart';
 
 class ProductWidget extends StatefulWidget {
-  const new({super.key, required this.product, required this.homeReadProvider});
+  const ProductWidget({
+    super.key,
+    required this.product,
+    required this.homeReadProvider,
+    required this.index,
+  });
 
   final HomeProvider homeReadProvider;
   final Map product;
+  final int index;
 
   @override
   State<ProductWidget> createState() => _ProductWidgetState();
@@ -29,6 +35,8 @@ class _ProductWidgetState extends State<ProductWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final data = context.watch<HomeProvider>().data;
+    final item = data[widget.index];
     return FlipCard(
       back: SizedBox(
         height: 310,
@@ -37,22 +45,51 @@ class _ProductWidgetState extends State<ProductWidget> {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 10,
           children: [
-            IconButton.filled(
-              style: IconButton.styleFrom(
-                backgroundColor: Colors.red
+            ValueListenableBuilder(
+              valueListenable: isDelete,
+              builder: (context, value, child) => IconButton.filled(
+                onPressed: value
+                    ? null
+                    : () {
+                        context.read<HomeProvider>().deleteUzumMarket(
+                          widget.product['id'],
+                        );
+                        setState(() {});
+                        context.read<HomeProvider>().getUzumMarketPr();
+                        setState(() {});
+                      },
+                icon:
+                    value &&
+                        widget.product['id'] ==
+                            context.watch<HomeProvider>().deletingID
+                    ? CircularProgressIndicator()
+                    : Icon(Icons.delete_outline, color: Colors.red),
               ),
-              onPressed: () {},
-              icon: Icon(CupertinoIcons.delete),
             ),
             IconButton.filled(
-              onPressed: () {},
-              icon: Icon(CupertinoIcons.heart),
+              onPressed: () {
+                widget.homeReadProvider.fav(item['id']);
+                setState(() {});
+              },
+              icon: Icon(
+                widget.homeReadProvider.tanlanganlar.contains(
+                      widget.product['id'],
+                    )
+                    ? Icons.favorite
+                    : Icons.favorite_border,
+                color:
+                    widget.homeReadProvider.tanlanganlar.contains(
+                      widget.product['id'],
+                    )
+                    ? Colors.red
+                    : Colors.black,
+              ),
             ),
           ],
         ),
       ),
       front: Container(
-        height: 310,
+        height: 315,
         width: 180,
         padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
@@ -163,7 +200,12 @@ class _ProductWidgetState extends State<ProductWidget> {
               widget.product['oldingiNarx'],
               style: TextStyle(fontSize: 10, color: Colors.grey),
             ),
-            Text(widget.product['xozirgiNarx']),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+              Text(widget.product['xozirgiNarx']),
+              SvgPicture.asset('assets/icons/Button.svg'),
+            ]),
           ],
         ),
       ),
